@@ -1,4 +1,4 @@
-# Nombre del proyecto
+# Luxometro
 
 > Luxometro: sistema embebido de medición y visualización de iluminancia ambiental
 
