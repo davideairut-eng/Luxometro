@@ -20,7 +20,7 @@ Ingeniería Electrónica · UTN Facultad Regional Córdoba · Cohorte 2026
 
 El objetivo es diseñar e implementar de un sistema embebido de medición y visualización de iluminancia ambiental en el rango de 10 lx a 100 lx utilizando un microcontrolador STM32F103C8T6 , integrando una cadena de acondicionamiento analógico activo con amplificadores operacionales para maximizar el rango dinámico del conversor analógico-digital de 12 bits.
 
-![Foto del dispositivo](fotos/cuadro.jpeg)
+![Foto del dispositivo](fotos/cuadro.jpg)
 
 ## Componentes utilizados
 
