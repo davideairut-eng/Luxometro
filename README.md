@@ -2,7 +2,7 @@
 
 > Luxometro: sistema embebido de medición y visualización de iluminancia ambiental
 
-![Foto del dispositivo](fotos/principal.jpg)
+![Foto del dispositivo](fotos/principal.jpeg)
 
 **Trabajo Final Integrador · Electrónica Aplicada II**
 Ingeniería Electrónica · UTN Facultad Regional Córdoba · Cohorte 2026
