@@ -1,6 +1,6 @@
 # Nombre del proyecto
 
-> Una o dos oraciones: qué es el dispositivo y qué logra.
+> Luxometro: sistema embebido de medición y visualización de iluminancia ambiental
 
 ![Foto del dispositivo](fotos/principal.jpg)
 
