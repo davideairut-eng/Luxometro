@@ -11,14 +11,18 @@ Ingeniería Electrónica · UTN Facultad Regional Córdoba · Cohorte 2026
 
 | Nombre | GitHub |
 |---|---|
-| Nombre Apellido | [@usuario](https://github.com/usuario) |
-| Nombre Apellido | [@usuario](https://github.com/usuario) |
+| Salas, Joaquin | [@usuario](https://github.com/usuario) |
+| Vega, Tomas| [@usuario](https://github.com/usuario) |
+| Zacco, Facundo | [@usuario](https://github.com/usuario) |
+| Airut, David | [@usuario](https://github.com/usuario) |
 
 ## Descripción
 
-Qué problema resuelve o qué demuestra el dispositivo, y cómo funciona a grandes rasgos (diagrama en bloques si lo tienen).
+El objetivo es diseñar e implementar de un sistema embebido de medición y visualización de iluminancia ambiental en el rango de 10 lx a 100 lx utilizando un microcontrolador STM32F103C8T6 , integrando una cadena de acondicionamiento analógico activo con amplificadores operacionales para maximizar el rango dinámico del conversor analógico-digital de 12 bits.
 
-## Especificaciones
+![Foto del dispositivo](fotos/intro.jpg)
+
+## Componentes utilizados
 
 | Parámetro | Valor de diseño | Valor medido |
 |---|---|---|
@@ -32,15 +36,11 @@ Qué problema resuelve o qué demuestra el dispositivo, y cómo funciona a grand
 - Cálculos principales (o referencia a la sección del informe).
 - Componentes clave: por ejemplo TL072, LM317, TIP142/TIP147.
 
+## Calculo de Lux
+
 ## Simulación
 
 Herramienta usada (por ejemplo LTspice) y resultados principales. Los archivos están en [`simulaciones/`](simulaciones/).
-
-## Implementación y mediciones
-
-- Esquemático y PCB en [`hardware/`](hardware/).
-- Fotos del prototipo y capturas del osciloscopio en [`fotos/`](fotos/).
-- Comparación entre lo diseñado, lo simulado y lo medido.
 
 ## Demo
 
