@@ -9,12 +9,12 @@ Ingeniería Electrónica · UTN Facultad Regional Córdoba · Cohorte 2026
 
 ## Integrantes
 
-| Nombre | GitHub |
-|---|---|
-| Salas, Joaquin | [@usuario](https://github.com/usuario) |
-| Vega, Tomas| [@usuario](https://github.com/usuario) |
-| Zacco, Facundo | [@usuario](https://github.com/usuario) |
-| Airut, David | [@usuario](https://github.com/usuario) |
+| Nombre | 
+|---|
+| Salas, Joaquin |
+| Vega, Tomas| 
+| Zacco, Facundo | 
+| Airut, David | 
 
 ## Descripción
 
@@ -24,27 +24,45 @@ El objetivo es diseñar e implementar de un sistema embebido de medición y visu
 
 ## Componentes utilizados
 
-| Parámetro | Valor de diseño | Valor medido |
-|---|---|---|
-| Ej.: Ganancia de tensión | 40 dB | 39,2 dB |
-| Ej.: Ancho de banda (-3 dB) | 20 Hz – 20 kHz | 18 Hz – 22 kHz |
-| Ej.: Potencia de salida | 20 W sobre 8 Ω | 18,5 W |
+| Componentes principales | 
+|---|
+| LDR GL5528|
+|TL431 (referencia de tensión)| 
+| TL084 (amplificador operacional cuádruple con entrada JFET) | 
+|BluePill (STM32F103C8T6)|
+|Display LCD 16×2 (controlador HD44780)|
 
 ## Diseño
 
-- Topología elegida y por qué.
-- Cálculos principales (o referencia a la sección del informe).
-- Componentes clave: por ejemplo TL072, LM317, TIP142/TIP147.
+![Foto del dispositivo](fotos/esq.jpg)
+![Foto del dispositivo](fotos/pcb.jpg)
 
 ## Calculo de Lux
+La iluminancia E es el flujo luminoso que llega por unidad de superficie: E = Φ/A,
+en lux (1 lx = 1 lm/m2). El rango de trabajo, hasta 800 lx, va desde una habitación en
+penumbra hasta un puesto de trabajo muy iluminado (una oficina suele tener unos
+500 lx).
+Para determinar cuánta luz hay (en **lux**), el sistema mide tres voltajes en simultáneo y los transforma en cuentas digitales: la señal acondicionada que llega al microcontrolador ($N_{ADC}$), el voltaje de offset o "cero" ($N_{OFF}$) y el voltaje de referencia fijo ($N_{REF}$).
 
-## Simulación
+Como el circuito analógico modifica la señal original del sensor para poder medirla correctamente, el cálculo matemático simplemente **deshace esos pasos hacia atrás**:
 
-Herramienta usada (por ejemplo LTspice) y resultados principales. Los archivos están en [`simulaciones/`](simulaciones/).
+1. **Recuperar la señal original del sensor:**  
+   Antes de medirla, el circuito le resta un valor fijo ($N_{OFF}$) y la multiplica por 3 para amplificarla. Para volver al valor original se realiza la operación inversa:
 
-## Demo
+   $$N_{LDR} = \frac{N_{ADC}}{3} + N_{OFF}$$
 
-[Video del dispositivo funcionando](https://youtube.com/...)
+2. **Calcular la resistencia del sensor de luz (LDR):**  
+   El sensor es una resistencia que disminuye su valor al recibir más luz. Forma un divisor de tensión junto con una resistencia fija ($R_4 = 7500\ \Omega$) alimentado por la referencia ($N_{REF}$). Despejando su resistencia en función de las cuentas:
+
+   $$R_{LDR} = R_4 \left(\frac{N_{REF}}{N_{LDR}} - 1\right)$$
+
+   > **Ventaja (medición ratiométrica):** al dividir un valor medido por otro ($N_{REF} / N_{LDR}$), cualquier pequeña variación en el voltaje de alimentación o en la tolerancia de la referencia se cancela sola y no afecta el resultado.
+
+3. **Convertir resistencia a lux:**  
+   Por último, se aplica la ley de potencia propia del fotorresistor GL5528, usando su resistencia típica a $10\text{ lux}$ ($R_{10} = 15000\ \Omega$) y su factor de sensibilidad ($\gamma = 0.6$):
+
+   $$E = 10 \cdot \left(\frac{R_{10}}{R_{LDR}}\right)^{1/\gamma}$$
+
 
 ## Informe técnico
 
